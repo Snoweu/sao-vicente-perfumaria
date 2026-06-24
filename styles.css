@@ -1,0 +1,344 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --preto: #050505;
+  --cinza: #111;
+  --cinza-2: #1b1b1b;
+  --branco: #fff;
+  --texto: #d8d8d8;
+  --fraco: #9c9c9c;
+  --dourado: #c9a44c;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(201,164,76,0.12), transparent 28%),
+    linear-gradient(180deg, #050505, #111);
+  color: var(--texto);
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(5,5,5,0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  color: var(--fraco);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: var(--branco);
+}
+
+/* HERO */
+.hero {
+  min-height: 90vh;
+  padding: 90px 8%;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-texto span,
+.produtos span,
+.sobre span,
+.contato span {
+  color: var(--dourado);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  color: var(--branco);
+  font-size: clamp(48px, 7vw, 86px);
+  line-height: 0.95;
+  letter-spacing: -4px;
+  margin: 22px 0;
+}
+
+.hero p,
+.sobre p,
+.contato p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--fraco);
+  max-width: 650px;
+}
+.botao,
+.produto a {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 30px;
+  border-radius: 999px;
+
+  background: var(--branco);
+  color: var(--preto);
+  text-decoration: none;
+  font-weight: 800;
+
+  transition: 0.3s;
+}
+
+.botao:hover,
+.produto a:hover {
+  background: var(--dourado);
+  transform: translateY(-4px);
+}
+.hero-card {
+  padding: 42px;
+  border-radius: 32px;
+
+  background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.09);
+
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+
+.hero-card p {
+  color: var(--dourado);
+  margin-bottom: 12px;
+}
+
+.hero-card h3 {
+  color: var(--branco);
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.hero-card strong {
+  color: var(--branco);
+  font-size: 30px;
+}
+.produtos,
+.sobre,
+.contato {
+  padding: 90px 8%;
+}
+
+.produtos h2,
+.sobre h2,
+.contato h2 {
+  color: var(--branco);
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -2px;
+  margin: 18px 0 35px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.produto {
+  padding: 24px;
+  border-radius: 28px;
+
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: 0.35s;
+}
+
+.produto:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201,164,76,0.45);
+}
+
+.foto-produto {
+  height: 240px;
+  border-radius: 22px;
+  margin-bottom: 22px;
+
+  background:
+    radial-gradient(circle, rgba(201,164,76,0.30), transparent 55%),
+    linear-gradient(135deg, #1b1b1b, #080808);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.produto h3 {
+  color: var(--branco);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.produto p {
+  color: var(--fraco);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.produto strong {
+  display: block;
+  color: var(--dourado);
+  font-size: 23px;
+}
+.sobre,
+.contato {
+  text-align: center;
+}
+
+.sobre p,
+.contato p {
+  margin: auto;
+}
+
+.contato .botao {
+  margin-top: 28px;
+}
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+.foto-produto{
+    width:100%;
+    height:270px;
+    border-radius:30px;
+    overflow:hidden;
+
+    background-size: cover;
+    background-position:center;
+
+    position:relative;
+}
+.malbec{
+    background-image:
+    linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)),
+    url("https://images.tcdn.com.br/img/img_prod/1241437/o_boticario_malbec_ultra_bleu_580000103_variacao_2523_3_a1af16adf230fc76a027f51daa81ae84.jpg");
+}
+
+.ferrari{
+    background-image:
+    linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)),
+    url(https://lucilunar.com.br/cdn/shop/files/Ferrari_4.png?v=1752025317&width=1080)
+}
+
+.royal{
+    background-image:
+    linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
+    url(https://regstaer.ru/upload/iblock/9e7/syochzf6ya8hadx6jbnemm8q8rb8334w.jpg)
+}
+.foto-produto{
+    width: 100%;
+    height: 270px;
+    border-radius: 28px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.produto{
+    padding: 24px;
+}
+.produto{
+    transition: .35s ease;
+}
+
+.produto:hover{
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 55, .45);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+.produto:hover .foto-produto{
+    filter: brightness(1.08);
+}
+.hero-card img{
+    width:100%;
+    height:320px;
+
+    object-fit:cover;
+    object-position:center;
+
+    border-radius:24px;
+
+    margin-top:20px;
+}
+.hero-card{
+    max-width:520px;
+
+    padding:40px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:32px;
+
+    background:linear-gradient(
+        145deg,
+        rgba(25,25,25,.95),
+        rgba(10,10,10,.98)
+    );
+
+    backdrop-filter:blur(10px);
+}
+.hero-card::before{
+    content:"";
+
+    position:absolute;
+    inset:-1px;
+
+    border-radius:32px;
+
+    background:
+    radial-gradient(circle at top,
+    rgba(0,120,255,.18),
+    transparent 60%);
+
+    z-index:-1;
+}
